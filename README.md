@@ -9,11 +9,14 @@ I'm a civil engineer in Nairobi working on hydrology, hydraulics, drainage and r
 ## Featured projects
 
 <p align="center">
-  <a href="https://github.com/EdmondAkello/Road-Furniture-Designer"><img src="https://raw.githubusercontent.com/EdmondAkello/Road-Furniture-Designer/main/docs/user-guide/figures/fig_map_junction.png" alt="Road Furniture Designer: a junction layout on the QGIS map" width="32%"></a>
-  <a href="https://github.com/EdmondAkello/qeht"><img src="https://raw.githubusercontent.com/EdmondAkello/qeht/main/docs/images/road_catchments.jpg" alt="QEHT: catchments and flow paths of the crossings along a road" width="24%"></a>
-  <a href="https://github.com/EdmondAkello/LandXML-Road-and-Terrain-GIS-Tools"><img src="https://raw.githubusercontent.com/EdmondAkello/LandXML-Road-and-Terrain-GIS-Tools/main/docs/user-guide/figures/fig_viewer_sections.png" alt="LandXML tools: profile viewer with a cross-section" width="32%"></a>
+  <a href="https://github.com/EdmondAkello/qeht"><img src="https://raw.githubusercontent.com/EdmondAkello/qeht/main/docs/images/road_catchments.jpg" alt="QEHT: catchments and flow paths of the crossings along a road" width="23%"></a>
+  <a href="https://github.com/EdmondAkello/Flood-Depth"><img src="https://raw.githubusercontent.com/EdmondAkello/Flood-Depth/main/help/figures/cover_nyando.jpg" alt="FloodDepth: flood depth of the May 2024 Nyando floods in the plugin's 3D scene" width="36%"></a>
+  <a href="https://github.com/EdmondAkello/LandXML-Road-and-Terrain-GIS-Tools"><img src="https://raw.githubusercontent.com/EdmondAkello/LandXML-Road-and-Terrain-GIS-Tools/main/docs/readme/cover.jpg" alt="LandXML tools: a road on its cut and fill in the offline 3D viewer" width="36%"></a>
 </p>
-<p align="center"><sub>Road Furniture Designer · QEHT · LandXML Road &amp; Terrain GIS Tools (synthetic demonstration data)</sub></p>
+<p align="center">
+  <a href="https://github.com/EdmondAkello/Road-Furniture-Designer"><img src="https://raw.githubusercontent.com/EdmondAkello/Road-Furniture-Designer/main/docs/user-guide/figures/fig_map_junction.png" alt="Road Furniture Designer: a junction layout on the QGIS map" width="48%"></a>
+</p>
+<p align="center"><sub>QEHT · FloodDepth · LandXML Road &amp; Terrain GIS Tools · Road Furniture Designer (synthetic demonstration data; the FloodDepth cover is the May 2024 Nyando floods on Sentinel-2)</sub></p>
 
 ### 🛣️ [Road Furniture Designer](https://github.com/EdmondAkello/Road-Furniture-Designer)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24162212.svg)](https://doi.org/10.5281/zenodo.24162212)
@@ -28,12 +31,12 @@ Runs on QGIS 3.44 and 4 with nothing to install, and comes with a full user guid
 ### 🌧️ [QEHT — QGIS Engineering Hydrology Toolkit](https://github.com/EdmondAkello/qeht)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23393476.svg)](https://doi.org/10.5281/zenodo.23393476)
 
-An in-process QGIS Processing toolkit that replicates the ArcHydro workflow, from a DEM to catchments and their characteristics:
-- Depression filling, D8 flow direction, flow accumulation, stream networks with Strahler order, catchments from pour points, longest flow paths and catchment characteristics.
-- Pure NumPy and GDAL, so it runs where SAGA, GRASS and subprocesses are blocked.
-- Validated against ArcHydro outputs.
+Terrain and road-drainage hydrology in QGIS, from a DEM and a road to a design hydrology package for every crossing:
+- Fill, D8 flow direction with two flat methods, accumulation, streams, catchments, longest flow paths and the catchment characteristics a design flood needs (slopes, soils, curve number, rainfall, time of concentration by five methods, erosion).
+- Road crossing candidates, a drainage coverage check, DEM uncertainty and a review register with one sign-off sheet per crossing.
+- Pure NumPy and GDAL, so it runs where SAGA, GRASS and subprocesses are blocked; validated against a commercial hydrology toolset and benchmarked against TauDEM and RichDEM on 80 tiles across Kenya.
 
-Available in the official QGIS plugin repository.
+Available in the official QGIS plugin repository, with a user guide that opens offline from every tool's Help button.
 
 ### 🗺️ [LandXML Road & Terrain GIS Tools](https://github.com/EdmondAkello/LandXML-Road-and-Terrain-GIS-Tools)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23402501.svg)](https://doi.org/10.5281/zenodo.23402501)
@@ -47,13 +50,14 @@ A native QGIS Processing provider that turns Civil 3D and OpenRoads LandXML into
 Co-developed with Cole Winstead; runs on QGIS 3.44 and 4. Available in the official QGIS plugin repository.
 
 ### 🌊 [FloodDepth](https://github.com/EdmondAkello/Flood-Depth)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721636.svg)](https://doi.org/10.5281/zenodo.24721636)
 
-Flood extent, depth and uncertainty from Sentinel-2 or Sentinel-1 imagery and a DEM:
-- Automatic water classification, with flood-trace mapping for receded flash floods.
-- Depth from the flood boundary.
-- Monte Carlo uncertainty and a report.
+Flood extent, depth and uncertainty from a satellite image and a DEM, in one run inside QGIS:
+- Water from Sentinel-2, Landsat or Sentinel-1, with flood-trace mapping for floods that drained before the overpass.
+- Depth from the flood edge, with a Monte Carlo ensemble for depth bands and flood probability, and an evidence layer.
+- Exposure counts, lake and reservoir levels, volumes and spill points, an offline 3D scene, and exports to Google Earth and Civil 3D.
 
-Benchmarked on Sen1Floods11.
+Benchmarked on Sen1Floods11; available in the official QGIS plugin repository.
 
 ## What I work on
 
@@ -63,7 +67,7 @@ Benchmarked on Sen1Floods11.
 
 ## Research
 
-Erosion and sediment risk in road drainage structures: *AJERI*, Vol. 3 No. 4, Dec 2025 (presented at AJERI's 1st Scientific Conference, Kenyatta University). More papers on flat-terrain flow routing and flood mapping are in progress.
+Erosion and sediment risk in road drainage structures: *AJERI*, Vol. 3 No. 4, Dec 2025 (presented at AJERI's 1st Scientific Conference, Kenyatta University). Papers in progress on flow routing over flat terrain at road crossings, flood depth from satellite imagery, and lake and reservoir storage from open elevation data.
 
 ## Approach
 
